@@ -1,0 +1,173 @@
+/* "Mis pedidos" del cliente en la tienda online. */
+
+.pantalla {
+  max-width: 640px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+.mensaje {
+  padding: 64px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px;
+}
+
+.exito {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 14px;
+  background: var(--green-bg);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--green);
+}
+
+.exito b {
+  font-size: 15px;
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.boton {
+  border-radius: 10px;
+  background: var(--accent);
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.pedido {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.resumen {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: none;
+  background: none;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--ink);
+}
+
+.resumen span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.resumen b {
+  font-size: 14px;
+}
+
+.resumen small {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.resumen .derecha {
+  align-items: flex-end;
+}
+
+.chip {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.chipPendiente {
+  background: #fdf5e4;
+  color: #8a6416;
+}
+
+.chipEnCurso {
+  background: var(--surface-alt);
+  color: var(--sky-deep);
+}
+
+.chipListo {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.chipCancelado {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.cargandoDetalle {
+  margin: 0;
+  padding: 0 16px 14px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.detalle {
+  border-top: 1px solid var(--border);
+  background: #fdfaf6;
+  padding: 12px 16px 14px;
+}
+
+.linea {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 3px 0;
+  font-size: 13px;
+}
+
+.total {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  font-weight: 800;
+}
+
+.dato {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.dato a {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.motivo {
+  margin: 0 0 10px;
+  border-radius: 10px;
+  background: var(--red-bg);
+  padding: 9px 11px;
+  font-size: 13px;
+  color: var(--red);
+}

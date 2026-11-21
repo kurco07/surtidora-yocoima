@@ -1,0 +1,125 @@
+/* "Pedidos por retirar" en el POS. */
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.vacio {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.cobrado {
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: var(--green-bg);
+  padding: 11px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.pedido {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.enPreparacion {
+  opacity: 0.6;
+}
+
+.arriba {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.arriba span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.arriba small {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.total {
+  font-size: 15px;
+  color: var(--accent-dark);
+}
+
+.lineas {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.estado {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sky-deep);
+}
+
+.cobrar {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  padding: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cobrar:hover {
+  background: var(--accent-dark);
+}
+
+.derecha {
+  align-items: flex-end;
+}
+
+.pagado,
+.porCobrar {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.pagado {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.porCobrar {
+  background: #fdf5e4;
+  color: #8a6416;
+}
+
+.entregar {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--green);
+  padding: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+}

@@ -1,0 +1,45 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Caja y tasas{% endblock %}
+{% block contenido %}
+<h1>Caja y tasas de cambio</h1>
+{% include "beta/filtro_sede.html" %}
+
+<h2>Tasa vigente ahora</h2>
+<table>
+  <tr><th>Sede</th><th>Tasa (Bs por USD)</th><th>Fuente</th><th>Desde</th></tr>
+  {% for s, t in vigentes %}<tr><td>{{ s }}</td>{% if t %}<td>{{ t.tasa.normalize }}</td><td>{{ t.fuente }}</td><td>{{ t.vigente_desde|date:"d/m/Y H:i" }}</td>{% else %}<td colspan="3" class="alerta">Sin tasa registrada</td>{% endif %}</tr>{% endfor %}
+</table>
+
+<h2>Historial de tasas</h2>
+<table>
+  <tr><th>Sede</th><th>Tasa</th><th>Fuente</th><th>Vigente desde</th><th>Registró</th></tr>
+  {% for t in tasas %}<tr><td>{{ t.sede }}</td><td>{{ t.tasa.normalize }}</td><td>{{ t.fuente }}</td><td>{{ t.vigente_desde|date:"d/m/Y H:i" }}</td><td>{{ t.usuario.nombre|default:"—" }}</td></tr>
+  {% empty %}<tr><td colspan="5" class="gris">Sin tasas</td></tr>{% endfor %}
+</table>
+
+<h2>Cajas</h2>
+<table>
+  <tr><th>Caja</th><th>Sede</th><th>Activa</th></tr>
+  {% for c in cajas %}<tr><td>{{ c.nombre }}</td><td>{{ c.sede }}</td><td>{{ c.activa|yesno:"sí,no" }}</td></tr>
+  {% empty %}<tr><td colspan="3" class="gris">Sin cajas</td></tr>{% endfor %}
+</table>
+
+<h2>Turnos</h2>
+{% for turno, esperado in turnos %}
+  <h3>{{ turno.caja }} — {{ turno.usuario.nombre }} — <span {% if turno.estado == 'abierto' %}class="alerta"{% endif %}>{{ turno.get_estado_display }}</span></h3>
+  <p>Abrió: {{ turno.fecha_apertura|date:"d/m/Y H:i" }} · Cerró: {{ turno.fecha_cierre|date:"d/m/Y H:i"|default:"—" }} · Ventas: {{ turno.ventas.count }}{% if turno.observaciones %} · Nota: {{ turno.observaciones }}{% endif %}</p>
+  {% if turno.estado == 'cerrado' %}
+  <table>
+    <tr><th>Método</th><th>Moneda</th><th>Fondo apertura</th><th>Esperado</th><th>Contado</th><th>Diferencia</th></tr>
+    {% for d in turno.detalles.all %}<tr><td>{{ d.get_metodo_pago_display }}</td><td>{{ d.moneda }}</td><td>{{ d.monto_apertura }}</td><td>{{ d.monto_esperado }}</td><td>{{ d.monto_contado }}</td><td {% if d.diferencia %}class="alerta"{% endif %}>{{ d.diferencia }}</td></tr>{% endfor %}
+  </table>
+  {% else %}
+  <p class="gris">Turno abierto: lo que debería haber en caja hasta ahora.</p>
+  <table>
+    <tr><th>Método y moneda</th><th>Esperado</th></tr>
+    {% for clave, monto in esperado.items %}<tr><td>{{ clave.0 }} {{ clave.1 }}</td><td>{{ monto }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+{% empty %}<p class="gris">Sin turnos</p>
+{% endfor %}
+{% endblock %}

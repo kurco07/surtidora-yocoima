@@ -1,0 +1,16 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Ventas{% endblock %}
+{% block contenido %}
+<h1>Ventas</h1>
+{% include "beta/filtro_sede.html" %}
+<p class="gris">El número es correlativo por sede. Haz clic en una venta para ver sus líneas, pagos y movimientos de inventario.</p>
+<table>
+  <tr><th>N°</th><th>Sede</th><th>Fecha</th><th>Canal</th><th>Estado</th><th>Cliente</th><th>Precios</th><th>Total</th><th>Tasa</th><th>Cajero</th><th>Caja</th></tr>
+  {% for v in ventas %}<tr>
+    <td><a href="{% url 'beta:venta' v.id %}">#{{ v.numero }}</a></td><td>{{ v.sede }}</td><td>{{ v.fecha|date:"d/m/Y H:i" }}</td>
+    <td>{{ v.get_canal_display }}</td><td>{{ v.get_estado_display }}</td><td>{{ v.cliente|default:"(sin cliente)" }}</td>
+    <td>{{ v.tipo_cliente }}</td><td>{{ v.total }} {{ v.moneda }}</td><td>{{ v.tasa_cambio_aplicada.normalize|default:"—" }}</td>
+    <td>{{ v.usuario.nombre|default:"—" }}</td><td>{{ v.turno_caja.caja.nombre|default:"—" }}</td>
+  </tr>{% empty %}<tr><td colspan="11" class="gris">Sin ventas</td></tr>{% endfor %}
+</table>
+{% endblock %}

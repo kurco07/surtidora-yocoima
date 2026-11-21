@@ -1,0 +1,524 @@
+/* Catálogo de la tienda online (maquetas mockup-cliente-catalogo-movil.html y
+   mockup-cliente-presentacion-producto.html). Pensado para el celular; en
+   pantallas grandes la lista pasa a dos o tres columnas. */
+
+.pantalla {
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+.mensaje {
+  padding: 64px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.enlaceChico {
+  margin-left: 6px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+/* --- Sede --- */
+.elegirSede {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 480px;
+  margin: 24px auto 0;
+  padding: 0 16px;
+}
+
+.tituloSeccion {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ayuda {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.sede {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sede:hover {
+  border-color: var(--accent);
+}
+
+.sede small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.barraSede {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 16px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.tipoPrecio {
+  border-radius: 999px;
+  background: var(--accent-bg);
+  padding: 4px 10px;
+  font-size: 11px;
+  color: var(--accent-dark);
+}
+
+/* --- Filtros --- */
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 0 12px;
+  color: var(--ink-soft);
+}
+
+.buscador:focus-within {
+  border-color: var(--accent);
+}
+
+.buscador input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 11px 0;
+  font-size: 14px;
+  outline: none;
+}
+
+.pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 16px 12px;
+}
+
+.pill {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 7px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.pillActiva {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.divisor {
+  margin: 4px 16px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.vacio {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* --- Tarjetas (.card) --- */
+.lista {
+  display: grid;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+@media (min-width: 720px) {
+  .lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1040px) {
+  .lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 12px;
+}
+
+.agotado {
+  opacity: 0.6;
+}
+
+.miniatura {
+  display: flex;
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.miniatura svg {
+  width: 26px;
+  height: 26px;
+}
+
+.t1 {
+  background: linear-gradient(135deg, #f3a6a2, var(--accent));
+}
+
+.t2 {
+  background: linear-gradient(135deg, #9fe0f2, var(--sky-deep));
+}
+
+.t3 {
+  background: linear-gradient(135deg, #f5d28a, var(--gold));
+}
+
+.t4 {
+  background: linear-gradient(135deg, #ea9490, var(--accent-dark));
+}
+
+.t5 {
+  background: linear-gradient(135deg, #c9b7e8, #8e6fc2);
+}
+
+.t6 {
+  background: linear-gradient(135deg, #b7e0c4, #5fa876);
+}
+
+.cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.nombre {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.descripcion {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.filaPrecio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.precio {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.boton,
+.botonContorno {
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.boton {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
+
+.botonContorno {
+  border: 1.5px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent-dark);
+}
+
+.sinStock {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* --- Hoja inferior (.sheet) --- */
+.fondoHoja {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(46, 42, 38, 0.45);
+}
+
+.hoja {
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -12px 40px rgba(46, 42, 38, 0.28);
+}
+
+@media (min-width: 720px) {
+  .fondoHoja {
+    align-items: center;
+  }
+
+  .hoja {
+    border-radius: 24px;
+  }
+}
+
+.asa {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 4px;
+}
+
+.asa span {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.banda {
+  display: flex;
+  height: 96px;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 20px 0;
+  border-radius: 16px;
+  color: #fff;
+}
+
+.banda svg {
+  width: 40px;
+  height: 40px;
+}
+
+.hojaCuerpo {
+  padding: 16px 20px 24px;
+}
+
+.hojaArriba {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hojaNombre {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.cerrar {
+  border: none;
+  background: none;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.grupo {
+  margin: 18px 0 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-width: 74px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 10px 14px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.chip:disabled {
+  opacity: 0.45;
+}
+
+.chipElegido {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.peso {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.precioChip {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.nota {
+  margin: 12px 0 0;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.filaCantidad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.filaCantidad .grupo {
+  margin: 0;
+}
+
+.selectorCantidad {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.selectorCantidad button {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-alt);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.selectorCantidad span {
+  min-width: 48px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.enBolivares {
+  margin: 10px 0 0;
+  text-align: right;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.aviso {
+  margin: 0 16px 12px;
+  border-radius: 10px;
+  background: var(--green-bg);
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.conBarra {
+  padding-bottom: 90px;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.botonSecundario,
+.botonPrincipal {
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.botonSecundario {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.botonPrincipal {
+  flex: 1.7;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
+
+.botonPrincipal:disabled {
+  opacity: 0.5;
+}

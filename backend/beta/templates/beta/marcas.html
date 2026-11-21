@@ -1,0 +1,10 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Marcas{% endblock %}
+{% block contenido %}
+<h1>Marcas</h1>
+<table>
+  <tr><th>Marca</th><th>Productos</th></tr>
+  {% for m in marcas %}<tr><td><a href="{% url 'beta:productos' %}?marca={{ m.id }}">{{ m.nombre }}</a></td><td>{{ m.productos_count }}</td></tr>
+  {% empty %}<tr><td colspan="2" class="gris">Sin marcas</td></tr>{% endfor %}
+</table>
+{% endblock %}

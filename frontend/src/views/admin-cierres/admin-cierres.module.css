@@ -1,0 +1,339 @@
+/* Historial de cierres de caja (sin maqueta: sigue el estilo del panel). */
+
+.pagina {
+  max-width: 1280px;
+  padding: 28px 34px 40px;
+}
+
+@media (max-width: 640px) {
+  .pagina {
+    padding: 20px 16px 32px;
+  }
+}
+
+.mensaje {
+  padding: 64px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.actualizando {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+/* --- Encabezado --- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.antetitulo {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.titulo {
+  margin: 4px 0 0;
+  font-family: var(--font-title);
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.selectorSede {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+}
+
+.selectorSede:focus {
+  border-color: var(--accent);
+}
+
+.chipSede {
+  border-radius: 999px;
+  background: var(--surface-alt);
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.periodos {
+  display: flex;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 4px;
+}
+
+.periodo {
+  border: none;
+  border-radius: 999px;
+  background: none;
+  padding: 7px 15px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.periodoActivo {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* --- Estadísticas --- */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 1000px) {
+  .estadisticas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.estadistica {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 16px 18px;
+}
+
+.valor {
+  font-family: var(--font-title);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.valorAlerta {
+  color: var(--red);
+}
+
+.etiqueta {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* --- Tabla de turnos --- */
+.tabla {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.tablaScroll {
+  overflow-x: auto;
+}
+
+.cabecera,
+.fila {
+  display: grid;
+  min-width: 820px;
+  grid-template-columns: 1.1fr 1.2fr 1fr 1fr 0.6fr 0.8fr 1.4fr;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+}
+
+.cabecera {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.fila {
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.fila:last-child {
+  border-bottom: none;
+}
+
+.fila:hover {
+  background: #fdf8f3;
+}
+
+.num {
+  text-align: right;
+}
+
+.caja {
+  display: block;
+  font-weight: 700;
+}
+
+.subtexto {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.total {
+  font-weight: 700;
+}
+
+.diferencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  justify-self: start;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.chipOk {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.chipAbierto {
+  background: var(--surface-alt);
+  color: var(--sky-deep);
+}
+
+.chipFalta {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.chipSobra {
+  background: #fdf5e4;
+  color: #8a6416;
+}
+
+.vacio {
+  margin: 0;
+  padding: 28px 18px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.pie {
+  padding: 12px 18px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+/* --- Detalle (modal) --- */
+.detalle {
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.seccion {
+  margin: 22px 0 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.nota {
+  margin: 12px 0;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.ventas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.ventas li {
+  display: grid;
+  grid-template-columns: 56px 70px 1fr 2fr 80px;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding: 9px 2px;
+}
+
+@media (max-width: 640px) {
+  .ventas li {
+    grid-template-columns: 48px 1fr 80px;
+  }
+
+  .ventaHora,
+  .ventaPagos {
+    display: none;
+  }
+}
+
+.ventaNumero {
+  font-weight: 800;
+  color: var(--accent-dark);
+}
+
+.ventaHora,
+.ventaPagos {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.ventaCliente {
+  font-weight: 600;
+}
+
+.ventaTotal {
+  text-align: right;
+  font-weight: 700;
+}
+
+.ventaCancelada {
+  opacity: 0.5;
+}

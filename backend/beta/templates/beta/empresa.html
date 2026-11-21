@@ -1,0 +1,33 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Empresa{% endblock %}
+{% block contenido %}
+<h1>Empresa</h1>
+<table>
+  <tr><th>Nombre</th><th>Slug</th><th>Estado</th><th>Creada</th></tr>
+  {% for e in empresas %}<tr><td>{{ e.nombre }}</td><td>{{ e.slug }}</td><td>{{ e.get_estado_display }}</td><td>{{ e.creado_en|date:"d/m/Y H:i" }}</td></tr>{% endfor %}
+</table>
+
+<h2>Personalización de marca</h2>
+<table>
+  <tr><th>Empresa</th><th>Nombre mostrado</th><th>Color primario</th><th>Color secundario</th><th>Logo</th></tr>
+  {% for p in personalizaciones %}<tr>
+    <td>{{ p.tenant }}</td><td>{{ p.nombre_mostrado }}</td>
+    <td><span style="background:{{ p.color_primario }}">&nbsp;&nbsp;&nbsp;&nbsp;</span> {{ p.color_primario|default:"—" }}</td>
+    <td><span style="background:{{ p.color_secundario }}">&nbsp;&nbsp;&nbsp;&nbsp;</span> {{ p.color_secundario|default:"—" }}</td>
+    <td>{{ p.logo_url|default:"—" }}</td>
+  </tr>{% endfor %}
+</table>
+
+<h2>Suscripciones</h2>
+<table>
+  <tr><th>Empresa</th><th>Plan</th><th>Precio</th><th>Pago</th><th>Estado</th><th>Próximo cobro</th></tr>
+  {% for s in suscripciones %}<tr><td>{{ s.tenant }}</td><td>{{ s.plan }}</td><td>{{ s.precio_acordado }} {{ s.moneda }}</td><td>{{ s.proveedor_de_pago }} {{ s.referencia_externa|default:"" }}</td><td>{{ s.get_estado_display }}</td><td>{{ s.proximo_cobro|date:"d/m/Y"|default:"—" }}</td></tr>
+  {% empty %}<tr><td colspan="6" class="gris">Sin suscripciones</td></tr>{% endfor %}
+</table>
+
+<h2>Sedes</h2>
+<table>
+  <tr><th>Sede</th><th>Dirección</th><th>Teléfono</th><th>Activa</th><th>Productos disponibles</th><th>Lotes</th><th>Personal asignado</th></tr>
+  {% for s in sedes %}<tr><td>{{ s.nombre }}</td><td>{{ s.direccion|default:"—" }}</td><td>{{ s.telefono|default:"—" }}</td><td>{{ s.activa|yesno:"sí,no" }}</td><td>{{ s.productos_disponibles }}</td><td>{{ s.lotes_count }}</td><td>{{ s.personal }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

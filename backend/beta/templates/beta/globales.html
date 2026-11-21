@@ -1,0 +1,16 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Roles y tipos de cliente{% endblock %}
+{% block contenido %}
+<h1>Catálogos globales</h1>
+<p class="gris">Iguales para todas las empresas; solo la plataforma los modifica.</p>
+<h2>Roles</h2>
+<table>
+  <tr><th>Rol</th><th>Descripción</th></tr>
+  {% for r in roles %}<tr><td>{{ r.nombre }}</td><td>{{ r.descripcion }}</td></tr>{% endfor %}
+</table>
+<h2>Tipos de cliente</h2>
+<table>
+  <tr><th>Tipo</th></tr>
+  {% for t in tipos_cliente %}<tr><td>{{ t.nombre }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

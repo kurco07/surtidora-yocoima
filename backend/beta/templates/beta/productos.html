@@ -1,0 +1,49 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Productos{% endblock %}
+{% block contenido %}
+<h1>Productos y precios</h1>
+<form method="get">
+  Sede:
+  <select name="sede">
+    <option value="">Todas (precio general, stock total)</option>
+    {% for s in sedes %}<option value="{{ s.id }}" {% if sede and s.id == sede.id %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  Categoría:
+  <select name="categoria">
+    <option value="">Todas</option>
+    {% for c in categorias %}<option value="{{ c.id }}" {% if categoria and c.id == categoria.id %}selected{% endif %}>{{ c }}</option>{% endfor %}
+  </select>
+  Marca:
+  <select name="marca">
+    <option value="">Todas</option>
+    {% for m in marcas %}<option value="{{ m.id }}" {% if marca and m.id == marca.id %}selected{% endif %}>{{ m }}</option>{% endfor %}
+  </select>
+  Buscar: <input name="q" value="{{ busqueda }}">
+  <button>Filtrar</button> <a href="{% url 'beta:productos' %}">limpiar</a>
+</form>
+<p>
+  {{ filas|length }} productos{% if sede %} disponibles en {{ sede }}{% endif %}.
+  Precios vigentes hoy{% if sede %} en {{ sede }}: el propio de la sede si existe, si no el general{% else %}, generales{% endif %}.
+</p>
+<table>
+  <tr>
+    <th>Producto</th><th>Categoría</th><th>Marca</th><th>Venta</th><th>Contenido</th><th>Sale de</th>
+    <th>Detal</th><th>Mayorista</th><th>Stock{% if sede %} en la sede{% endif %}</th>
+    {% if user.es_plataforma %}<th>Empresa</th>{% endif %}
+  </tr>
+  {% for f in filas %}{% with p=f.producto %}
+  <tr>
+    <td><a href="{% url 'beta:producto' p.id %}">{{ p.nombre }}</a>{% if not p.activo %} <span class="gris">(inactivo)</span>{% endif %}</td>
+    <td>{{ p.categoria }}</td>
+    <td>{{ p.marca|default:"—" }}</td>
+    <td>{{ p.get_tipo_venta_display }} ({{ p.unidad_medida }})</td>
+    <td>{% if p.contenido_neto %}{{ p.contenido_neto.normalize }} {{ p.unidad_contenido }}{% else %}—{% endif %}</td>
+    <td>{{ p.producto_base|default:"—" }}</td>
+    <td>{% if f.detal %}{{ f.detal.precio }} {{ f.detal.moneda }}{% if f.detal.sede %} <span class="gris">(de la sede)</span>{% endif %}{% else %}—{% endif %}</td>
+    <td>{% if f.mayor %}{{ f.mayor.precio }} {{ f.mayor.moneda }}{% if f.mayor.sede %} <span class="gris">(de la sede)</span>{% endif %}{% else %}—{% endif %}</td>
+    <td>{{ f.stock.normalize }} {% if p.tipo_venta == 'fraccionado' %}{{ p.unidad_medida }}{% else %}u{% endif %}</td>
+    {% if user.es_plataforma %}<td>{{ p.tenant }}</td>{% endif %}
+  </tr>
+  {% endwith %}{% empty %}<tr><td colspan="10" class="gris">Sin productos</td></tr>{% endfor %}
+</table>
+{% endblock %}

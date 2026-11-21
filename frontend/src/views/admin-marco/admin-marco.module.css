@@ -1,0 +1,208 @@
+/* Marco del panel (maqueta mockup-admin-home.html: .app-shell, .sidebar). */
+
+.marco {
+  display: grid;
+  min-height: 100vh;
+}
+
+@media (min-width: 900px) {
+  .marco {
+    grid-template-columns: 232px 1fr;
+  }
+}
+
+.contenido {
+  min-width: 0;
+}
+
+.cargando {
+  padding: 80px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* --- Barra lateral --- */
+.lateral {
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  padding: 22px 16px;
+  color: #fff;
+}
+
+@media (max-width: 899px) {
+  .lateral {
+    padding: 14px 16px;
+  }
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 28px;
+  padding: 0 6px;
+}
+
+@media (max-width: 899px) {
+  .marca {
+    margin-bottom: 12px;
+  }
+}
+
+.marca img {
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.marcaTexto {
+  font-family: var(--font-title);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.marcaTexto span {
+  color: var(--accent);
+}
+
+.menu {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* En pantallas chicas el menú pasa a una fila con desplazamiento. */
+@media (max-width: 899px) {
+  .menu {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}
+
+.enlace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #cfc6ba;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.enlace:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.enlace svg {
+  flex-shrink: 0;
+}
+
+.activo,
+.activo:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.deshabilitado,
+.deshabilitado:hover {
+  cursor: default;
+  background: none;
+  color: #8a8075;
+}
+
+.pronto {
+  margin-left: auto;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #a89d8d;
+}
+
+.separador {
+  margin: 14px 12px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7d7266;
+}
+
+@media (max-width: 899px) {
+  .separador {
+    display: none;
+  }
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  border-top: 1px solid #423528;
+  padding: 12px 10px 4px;
+}
+
+@media (max-width: 899px) {
+  .usuario {
+    display: none;
+  }
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.usuarioNombre {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.usuarioRol {
+  font-size: 11px;
+  color: #a89d8d;
+}
+
+.salir {
+  margin-left: auto;
+  border: none;
+  background: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #cfc6ba;
+}
+
+.salir:hover {
+  color: #fff;
+}
+
+/* Pedidos online por aprobar */
+.aviso {
+  margin-left: auto;
+  min-width: 20px;
+  border-radius: 999px;
+  background: var(--gold);
+  padding: 1px 7px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+}

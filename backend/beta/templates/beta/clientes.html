@@ -1,0 +1,14 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Clientes{% endblock %}
+{% block contenido %}
+<h1>Clientes</h1>
+<p class="gris">Las ventas de mostrador pueden hacerse sin cliente; el tipo (Detal/Mayorista) define qué precios paga.</p>
+<table>
+  <tr><th>Nombre</th><th>Documento</th><th>Tipo</th><th>Teléfono</th><th>Email</th><th>Activo</th><th>Ventas</th><th>Total comprado</th><th>Registrado</th></tr>
+  {% for c in clientes %}<tr>
+    <td>{{ c.nombre }}</td><td>{{ c.documento|default:"—" }}</td><td>{{ c.tipo_cliente }}</td>
+    <td>{{ c.telefono|default:"—" }}</td><td>{{ c.email|default:"—" }}</td><td>{{ c.activo|yesno:"sí,no" }}</td>
+    <td>{{ c.ventas_count }}</td><td>{{ c.comprado|default:"0" }} USD</td><td>{{ c.fecha_registro|date:"d/m/Y" }}</td>
+  </tr>{% empty %}<tr><td colspan="9" class="gris">Sin clientes</td></tr>{% endfor %}
+</table>
+{% endblock %}

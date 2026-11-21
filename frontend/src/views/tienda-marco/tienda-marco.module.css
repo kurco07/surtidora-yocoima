@@ -1,0 +1,100 @@
+/* Cabecera y pestañas comunes de la tienda online (maqueta .hero, .tabs-main, .cart-bar). */
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 10px;
+}
+
+.logo {
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.marca {
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.saludo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.salir {
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.entrar {
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--accent);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.pestanas {
+  display: flex;
+  gap: 6px;
+  margin: 6px 16px 12px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  padding: 4px;
+}
+
+.pestana {
+  flex: 1;
+  border-radius: 9px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.pestanaActiva {
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(46, 42, 38, 0.08);
+  color: var(--accent-dark);
+}
+
+.barraCarrito {
+  position: fixed;
+  z-index: 20;
+  right: 15px;
+  bottom: 15px;
+  left: 15px;
+  display: flex;
+  max-width: 520px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background: var(--accent);
+  padding: 14px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(194, 59, 63, 0.35);
+}

@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Variables de color de las maquetas (interfaces/*.html), sacadas del logo.
+   Mismos nombres que en los HTML, para poder copiar estilos de ahí. */
+:root {
+  --bg: #FBF4EC;
+  --bg-dark: #F3E6D3;
+  --surface: #ffffff;
+  --surface-alt: #E4F5FB;
+  --border: #F1E3D1;
+  --ink: #2E2A26;
+  --ink-soft: #6B645C;
+  --accent: #E2645F;
+  --accent-dark: #C23B3F;
+  --accent-bg: #FBEAE8;
+  --sky: #7FD1EC;
+  --sky-light: #E4F5FB;
+  --sky-deep: #4FB8DE;
+  --gold: #E9B44C;
+  --green: #3FA34D;
+  --green-bg: #E8F6EA;
+  --red: #E14434;
+  --red-bg: #FDECEB;
+
+  --font-body: var(--font-karla), sans-serif;
+  --font-title: var(--font-playfair), serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Quita las flechas de los campos numéricos (montos y cantidades). */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}

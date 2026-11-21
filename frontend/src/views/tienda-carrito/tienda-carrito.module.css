@@ -1,0 +1,423 @@
+/* Carrito y checkout (maqueta mockup-cliente-carrito-checkout.html). */
+
+.pantalla {
+  max-width: 640px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+.mensaje {
+  padding: 64px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 16px;
+}
+
+.sede {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.seccion {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 14px 16px;
+}
+
+.titulo {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* --- Líneas --- */
+.linea {
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+.linea:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.lineaProblema .lineaNombre {
+  color: var(--red);
+}
+
+.lineaArriba,
+.lineaAbajo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lineaArriba {
+  font-size: 13.5px;
+}
+
+.lineaNombre {
+  font-weight: 700;
+}
+
+.lineaTotal {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.lineaAbajo {
+  margin-top: 6px;
+}
+
+.selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selector button {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-alt);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.selector button:disabled {
+  opacity: 0.4;
+}
+
+.selector span {
+  min-width: 44px;
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.precioUnidad {
+  flex: 1;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.quitar {
+  border: none;
+  background: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.problema {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* --- Entrega --- */
+.opciones,
+.metodos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.opcion,
+.metodo {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.opcion {
+  display: flex;
+  flex: 1;
+  min-width: 140px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opcion small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.opcionActiva,
+.metodoActivo {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-dark);
+}
+
+.direcciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.direccion {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.direccion input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.direccion small {
+  color: var(--ink-soft);
+}
+
+.direccionActiva {
+  border-color: var(--accent);
+}
+
+.nuevaDireccion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filaBotones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.enlace {
+  align-self: flex-start;
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+/* --- Totales --- */
+.totales {
+  border-radius: 16px;
+  background: var(--surface-alt);
+  padding: 14px 16px;
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 13.5px;
+}
+
+.filaTotal {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.bolivares {
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* --- Pago --- */
+.datosPago {
+  margin-top: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  padding: 12px 14px;
+}
+
+.datosTitulo {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.datos {
+  margin: 0;
+  white-space: pre-line;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.monto {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+}
+
+.subir {
+  display: flex;
+  margin-top: 12px;
+  cursor: pointer;
+  justify-content: center;
+  border: 1.5px dashed var(--accent);
+  border-radius: 12px;
+  background: var(--accent-bg);
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--accent-dark);
+}
+
+.subir input {
+  display: none;
+}
+
+.subir span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.subir small {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.subirError {
+  border-color: var(--red);
+}
+
+/* --- Campos y botones --- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.contenido > .campo {
+  margin-top: 0;
+}
+
+.entrada {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+}
+
+textarea.entrada {
+  resize: vertical;
+}
+
+.entrada:focus {
+  border-color: var(--accent);
+}
+
+.entradaError {
+  border-color: var(--red);
+}
+
+.error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.nota {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.botonChico,
+.botonSecundario {
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.botonChico {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+}
+
+.botonSecundario {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+
+.confirmar {
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(194, 59, 63, 0.25);
+}
+
+.confirmar:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.confirmar:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}

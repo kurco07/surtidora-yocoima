@@ -1,0 +1,7 @@
+<form method="get">
+  Sede:
+  <select name="sede" onchange="this.form.submit()">
+    <option value="">Todas</option>
+    {% for s in sedes %}<option value="{{ s.id }}" {% if sede and s.id == sede.id %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+</form>

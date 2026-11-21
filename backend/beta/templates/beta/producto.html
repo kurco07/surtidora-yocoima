@@ -1,0 +1,47 @@
+{% extends "beta/base.html" %}
+{% block titulo %}{{ p.nombre }}{% endblock %}
+{% block contenido %}
+<p><a href="{% url 'beta:productos' %}">← Productos</a></p>
+<h1>{{ p.nombre }}</h1>
+<table>
+  <tr><th>Categoría</th><td>{{ p.categoria }}</td></tr>
+  <tr><th>Marca</th><td>{{ p.marca|default:"—" }}</td></tr>
+  <tr><th>Tipo de venta</th><td>{{ p.get_tipo_venta_display }}</td></tr>
+  <tr><th>Unidad de medida</th><td>{{ p.get_unidad_medida_display }}</td></tr>
+  <tr><th>Contenido</th><td>{% if p.contenido_neto %}{{ p.contenido_neto.normalize }} {{ p.unidad_contenido }}{% else %}—{% endif %}</td></tr>
+  <tr><th>Sale de (producto base)</th><td>{% if p.producto_base %}<a href="{% url 'beta:producto' p.producto_base.id %}">{{ p.producto_base }}</a>{% else %}—{% endif %}</td></tr>
+  <tr><th>Stock mínimo general</th><td>{{ p.stock_minimo.normalize }}</td></tr>
+  <tr><th>Código de barras</th><td>{{ p.codigo_barras|default:"—" }}</td></tr>
+  <tr><th>Activo</th><td>{{ p.activo|yesno:"sí,no" }}</td></tr>
+</table>
+
+<h2>Presentaciones que salen de este producto</h2>
+<ul>
+  {% for x in presentaciones %}<li><a href="{% url 'beta:producto' x.id %}">{{ x.nombre }}</a> ({{ x.contenido_neto.normalize }} {{ x.unidad_contenido }})</li>
+  {% empty %}<li class="gris">Ninguna</li>{% endfor %}
+</ul>
+
+<h2>Precios (historial completo)</h2>
+<table>
+  <tr><th>Tipo de cliente</th><th>Sede</th><th>Precio</th><th>Vigente desde</th></tr>
+  {% for pr in precios %}<tr><td>{{ pr.tipo_cliente }}</td><td>{{ pr.sede|default:"General (todas)" }}</td><td>{{ pr.precio }} {{ pr.moneda }}</td><td>{{ pr.vigente_desde|date:"d/m/Y" }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="gris">Sin precios</td></tr>{% endfor %}
+</table>
+
+<h2>Sedes que lo manejan</h2>
+<table>
+  <tr><th>Sede</th><th>Disponible</th><th>Stock mínimo en la sede</th></tr>
+  {% for a in en_sedes %}<tr><td>{{ a.sede }}</td><td>{{ a.disponible|yesno:"sí,no" }}</td><td>{{ a.stock_minimo_efectivo.normalize }}{% if a.stock_minimo is None %} <span class="gris">(el general)</span>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="3" class="gris">No está asignado a ninguna sede</td></tr>{% endfor %}
+</table>
+
+<h2>Stock por sede</h2>
+<table>{% for s, stock in stock_por_sede %}<tr><th>{{ s }}</th><td>{{ stock.normalize }}</td></tr>{% endfor %}</table>
+
+<h2>Lotes</h2>
+<table>
+  <tr><th>Sede</th><th>N° lote</th><th>Proveedor</th><th>Ingreso</th><th>Vence</th><th>Inicial</th><th>Actual</th><th>Costo unit.</th></tr>
+  {% for l in lotes %}<tr><td>{{ l.sede }}</td><td>{{ l.numero_lote }}</td><td>{{ l.proveedor|default:"— (fraccionamiento)" }}</td><td>{{ l.fecha_ingreso|date:"d/m/Y" }}</td><td>{{ l.fecha_vencimiento|date:"d/m/Y"|default:"no vence" }}</td><td>{{ l.cantidad_inicial.normalize }}</td><td>{{ l.cantidad_actual.normalize }}</td><td>{{ l.costo_unitario.normalize }}</td></tr>
+  {% empty %}<tr><td colspan="8" class="gris">Sin lotes</td></tr>{% endfor %}
+</table>
+{% endblock %}

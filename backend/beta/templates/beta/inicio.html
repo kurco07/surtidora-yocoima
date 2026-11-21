@@ -1,0 +1,13 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<h1>Inicio</h1>
+<table>
+  <tr><th>Empresa</th><td>{% if empresa %}{{ empresa }}{% else %}— (plataforma){% endif %}</td></tr>
+  <tr><th>Rol</th><td>{{ user.rol|default:"—" }}</td></tr>
+  <tr><th>Sedes en las que trabaja</th><td>{% for s in sedes_usuario %}{{ s }}{% if not forloop.last %}, {% endif %}{% empty %}ninguna{% endfor %}{% if user.acceso_todas_sedes %} <span class="gris">(acceso a todas)</span>{% endif %}</td></tr>
+  <tr><th>Acceso al panel admin</th><td>{{ user.is_staff|yesno:"sí,no" }}</td></tr>
+  <tr><th>Grupos de permisos</th><td>{% for g in user.groups.all %}{{ g }} {% empty %}—{% endfor %}</td></tr>
+</table>
+<p>Usa los enlaces de arriba para revisar cada parte.</p>
+{% endblock %}

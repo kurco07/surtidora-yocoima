@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{% block titulo %}Beta{% endblock %} · Surtidora (beta)</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  table { border-collapse: collapse; margin: 8px 0 20px; }
+  th, td { border: 1px solid #999; padding: 3px 6px; text-align: left; vertical-align: top; }
+  .gris { color: #777; }
+  .alerta { color: #b00; font-weight: bold; }
+</style>
+</head>
+<body>
+{% if user.is_authenticated %}
+<p>
+  <b>{{ user.nombre }}</b> ({{ user.email }}) —
+  {% if user.es_plataforma %}PLATAFORMA (ve todas las empresas){% else %}{{ user.tenant }} · rol {{ user.rol }}{% endif %}
+  — <form method="post" action="{% url 'beta:salir' %}" style="display:inline">{% csrf_token %}<button>Salir</button></form>
+</p>
+<p>
+  <a href="{% url 'beta:inicio' %}">Inicio</a> |
+  <a href="{% url 'beta:empresa' %}">Empresa y sedes</a> |
+  <a href="{% url 'beta:categorias' %}">Categorías</a> |
+  <a href="{% url 'beta:marcas' %}">Marcas</a> |
+  <a href="{% url 'beta:productos' %}">Productos y precios</a> |
+  <a href="{% url 'beta:inventario' %}">Inventario (lotes)</a> |
+  <a href="{% url 'beta:movimientos' %}">Movimientos</a> |
+  <a href="{% url 'beta:proveedores' %}">Proveedores</a> |
+  <a href="{% url 'beta:usuarios' %}">Usuarios</a> |
+  <b>Fase 2:</b>
+  <a href="{% url 'beta:clientes' %}">Clientes</a> |
+  <a href="{% url 'beta:caja' %}">Caja y tasas</a> |
+  <a href="{% url 'beta:ventas' %}">Ventas</a> |
+  <a href="{% url 'beta:globales' %}">Roles y tipos de cliente</a> |
+  <a href="/admin/">Panel admin</a>
+</p>
+<hr>
+{% endif %}
+{% block contenido %}{% endblock %}
+</body>
+</html>

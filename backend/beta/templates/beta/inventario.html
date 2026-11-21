@@ -1,0 +1,30 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Inventario{% endblock %}
+{% block contenido %}
+<h1>Inventario (lotes)</h1>
+{% include "beta/filtro_sede.html" %}
+
+<h2>Bajo el stock mínimo</h2>
+<table>
+  <tr><th>Producto</th><th>Sede</th><th>Stock</th><th>Mínimo</th></tr>
+  {% for a, stock in bajo_minimo %}<tr><td>{{ a.producto }}</td><td>{{ a.sede }}</td><td class="alerta">{{ stock.normalize }}</td><td>{{ a.stock_minimo_efectivo.normalize }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="gris">Ninguno</td></tr>{% endfor %}
+</table>
+
+<h2>Lotes ordenados por vencimiento (FEFO: sale primero el que vence antes)</h2>
+<table>
+  <tr><th>Vence</th><th>Días</th><th>Producto</th><th>Sede</th><th>N° lote</th><th>Proveedor</th><th>Actual / Inicial</th><th>Costo unit.</th></tr>
+  {% for f in filas %}{% with l=f.lote %}
+  <tr>
+    <td>{{ l.fecha_vencimiento|date:"d/m/Y"|default:"no vence" }}</td>
+    <td>{% if f.dias is not None %}<span {% if f.dias <= 30 %}class="alerta"{% endif %}>{{ f.dias }}</span>{% else %}—{% endif %}</td>
+    <td><a href="{% url 'beta:producto' l.producto.id %}">{{ l.producto }}</a></td>
+    <td>{{ l.sede }}</td>
+    <td>{{ l.numero_lote }}</td>
+    <td>{{ l.proveedor|default:"— (fraccionamiento)" }}</td>
+    <td>{{ l.cantidad_actual.normalize }} / {{ l.cantidad_inicial.normalize }}</td>
+    <td>{{ l.costo_unitario.normalize }}</td>
+  </tr>
+  {% endwith %}{% empty %}<tr><td colspan="8" class="gris">Sin lotes</td></tr>{% endfor %}
+</table>
+{% endblock %}

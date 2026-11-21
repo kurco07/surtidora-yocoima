@@ -1,0 +1,13 @@
+{
+  "name": "surtidora-yocoima",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:backend": "backend\\.venv\\Scripts\\python.exe backend\\manage.py runserver",
+    "test:backend": "backend\\.venv\\Scripts\\python.exe backend\\manage.py test",
+    "build:frontend": "npm run build --workspace=frontend"
+  }
+}

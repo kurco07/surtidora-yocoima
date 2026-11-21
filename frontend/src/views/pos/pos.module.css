@@ -1,0 +1,151 @@
+.pantalla {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+@media (min-width: 640px) {
+  .pantalla {
+    padding: 28px;
+  }
+}
+
+.cargando {
+  padding: 80px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* --- Encabezado (maqueta: .header, .fx-chip, .cashier) --- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.venta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  border-radius: 50%;
+}
+
+.etiqueta {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.nombre {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.derecha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.chip {
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  padding: 7px 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.chipTasa {
+  background: var(--surface-alt);
+  box-shadow: none;
+}
+
+.chipSinTasa {
+  background: var(--red-bg);
+  box-shadow: none;
+  color: var(--red);
+}
+
+.cajero {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-alt);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.rol {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.salir {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.salir:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.cerrarCaja {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.cerrarCaja:hover {
+  background: var(--accent-bg);
+}
+
+.contador {
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* El reporte de cierre se imprime sin el encabezado del POS. */
+@media print {
+  .encabezado {
+    display: none;
+  }
+}

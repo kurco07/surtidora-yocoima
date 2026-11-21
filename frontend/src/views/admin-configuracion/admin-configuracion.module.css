@@ -1,0 +1,335 @@
+/* Configuración (maqueta mockup-admin-configuracion.html). */
+
+.pagina {
+  max-width: 1280px;
+  padding: 28px 34px 40px;
+}
+
+@media (max-width: 640px) {
+  .pagina {
+    padding: 20px 16px 32px;
+  }
+}
+
+.mensaje {
+  padding: 64px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.encabezado {
+  margin-bottom: 22px;
+}
+
+.antetitulo {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.titulo {
+  margin: 4px 0 0;
+  font-family: var(--font-title);
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.columnas {
+  display: grid;
+  align-items: start;
+  gap: 20px;
+}
+
+@media (min-width: 1100px) {
+  .columnas {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+/* --- Secciones (.panel) --- */
+.seccion {
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 18px 20px;
+}
+
+.seccionTitulo {
+  margin: 0 0 3px;
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.seccionSub {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.rejilla {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .rejilla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.campo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.campoAncho {
+  grid-column: 1 / -1;
+}
+
+.etiqueta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.entrada {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+}
+
+textarea.entrada {
+  resize: vertical;
+}
+
+.entrada:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.entradaError {
+  border-color: var(--red);
+}
+
+.error {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.errorBloque {
+  margin: 0 0 10px;
+  border-radius: 10px;
+  background: var(--red-bg);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--red);
+}
+
+.ayuda {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.enlaceTienda {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.enlaceTienda a {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+/* Interruptor (.toggle-row, .switch) */
+.interruptorFila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.interruptorFila small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.interruptor {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 23px;
+  border: none;
+  border-radius: 999px;
+  background: #e2dcd2;
+}
+
+.interruptor::after {
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s;
+}
+
+.interruptorEncendido {
+  background: var(--accent);
+}
+
+.interruptorEncendido::after {
+  left: 19px;
+}
+
+.resumen {
+  margin-top: 6px;
+  border-radius: 12px;
+  background: var(--surface-alt);
+  padding: 11px 13px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.resumen p {
+  margin: 0;
+}
+
+.resumen p + p {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+
+.barraGuardar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.botonPrincipal {
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  padding: 13px 26px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.botonPrincipal:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.botonPrincipal:disabled {
+  opacity: 0.6;
+}
+
+.botonSecundario {
+  align-self: end;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.aviso {
+  margin: 0;
+  border-radius: 10px;
+  background: var(--green-bg);
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.lectura {
+  margin: 0;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 16px 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* --- Tasa del día --- */
+.tasas {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tasaSede {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.tasaNombre {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.tasaActual {
+  margin: 4px 0 2px;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.historial {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.nuevaTasa {
+  display: grid;
+  align-items: end;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.nuevaTasa .botonSecundario {
+  grid-column: 1 / -1;
+}

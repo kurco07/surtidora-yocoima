@@ -1,0 +1,19 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Usuarios{% endblock %}
+{% block contenido %}
+<h1>Usuarios</h1>
+<table>
+  <tr><th>Nombre</th><th>Email</th><th>Empresa</th><th>Rol</th><th>Sedes</th><th>Teléfono</th><th>Activo</th><th>Panel admin</th><th>Grupos</th></tr>
+  {% for u in usuarios %}<tr>
+    <td>{{ u.nombre }}</td>
+    <td>{{ u.email }}</td>
+    <td>{{ u.tenant|default:"PLATAFORMA" }}</td>
+    <td>{{ u.rol|default:"—" }}</td>
+    <td>{% if u.acceso_todas_sedes %}Todas{% else %}{% for s in u.sedes.all %}{{ s }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}{% endif %}</td>
+    <td>{{ u.telefono|default:"—" }}</td>
+    <td>{{ u.is_active|yesno:"sí,no" }}</td>
+    <td>{% if u.is_superuser %}sí (todo){% elif u.is_staff %}sí{% else %}no{% endif %}</td>
+    <td>{% for g in u.groups.all %}{{ g }} {% empty %}—{% endfor %}</td>
+  </tr>{% endfor %}
+</table>
+{% endblock %}

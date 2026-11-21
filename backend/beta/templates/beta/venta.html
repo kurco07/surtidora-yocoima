@@ -1,0 +1,35 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Venta #{{ v.numero }}{% endblock %}
+{% block contenido %}
+<p><a href="{% url 'beta:ventas' %}">← Ventas</a></p>
+<h1>Venta #{{ v.numero }} — {{ v.sede }}</h1>
+<table>
+  <tr><th>Fecha</th><td>{{ v.fecha|date:"d/m/Y H:i" }}</td></tr>
+  <tr><th>Canal / estado</th><td>{{ v.get_canal_display }} / {{ v.get_estado_display }}</td></tr>
+  <tr><th>Cliente</th><td>{{ v.cliente|default:"(sin cliente)" }}</td></tr>
+  <tr><th>Precios aplicados</th><td>{{ v.tipo_cliente }}</td></tr>
+  <tr><th>Cajero / caja</th><td>{{ v.usuario.nombre|default:"—" }} / {{ v.turno_caja.caja|default:"—" }}</td></tr>
+  <tr><th>Tasa aplicada</th><td>{{ v.tasa_cambio_aplicada.normalize|default:"—" }} Bs/USD</td></tr>
+  <tr><th>Total</th><td><b>{{ v.total }} {{ v.moneda }}</b></td></tr>
+</table>
+
+<h2>Productos</h2>
+<p class="gris">Si una cantidad salió de dos lotes (FEFO), aparece en dos líneas.</p>
+<table>
+  <tr><th>Producto</th><th>Lote (vence)</th><th>Cantidad</th><th>Precio unit.</th><th>Subtotal</th></tr>
+  {% for d in detalles %}<tr><td>{{ d.producto }}</td><td>{{ d.lote.numero_lote|default:"—" }} ({{ d.lote.fecha_vencimiento|date:"d/m/Y"|default:"no vence" }})</td><td>{{ d.cantidad.normalize }}</td><td>{{ d.precio_unitario }}</td><td>{{ d.subtotal }}</td></tr>{% endfor %}
+</table>
+
+<h2>Pagos</h2>
+<table>
+  <tr><th>Tipo</th><th>Método</th><th>Monto</th><th>Tasa</th><th>Equivale (USD)</th><th>Referencia</th><th>Validado por</th></tr>
+  {% for p in pagos %}<tr><td>{{ p.get_tipo_display }}</td><td>{{ p.get_metodo_pago_display }}</td><td>{{ p.monto }} {{ p.moneda }}</td><td>{{ p.tasa_cambio_aplicada.normalize|default:"—" }}</td><td>{% if p.tipo == 'vuelto' %}−{% endif %}{{ p.monto_usd }}</td><td>{{ p.referencia|default:"—" }}</td><td>{{ p.validado_por.nombre|default:"—" }}</td></tr>{% endfor %}
+  <tr><th colspan="4">Pagado neto</th><th colspan="3">{{ v.total_pagado }} USD</th></tr>
+</table>
+
+<h2>Movimientos de inventario que generó</h2>
+<table>
+  <tr><th>Producto</th><th>Lote</th><th>Cantidad</th></tr>
+  {% for m in movimientos %}<tr><td>{{ m.lote.producto }}</td><td>{{ m.lote.numero_lote }}</td><td>{{ m.cantidad.normalize }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

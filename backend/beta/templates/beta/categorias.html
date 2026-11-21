@@ -1,0 +1,16 @@
+{% extends "beta/base.html" %}
+{% block titulo %}Categorías{% endblock %}
+{% block contenido %}
+<h1>Categorías</h1>
+<p class="gris">Dos niveles: categoría principal › subcategorías. El total de la principal incluye los productos de sus subcategorías. Haz clic para ver sus productos.</p>
+<ul>
+{% for categoria, subs, total in arbol %}
+  <li><a href="{% url 'beta:productos' %}?categoria={{ categoria.id }}"><b>{{ categoria.nombre }}</b></a> ({{ total }} productos)
+    <ul>
+    {% for sub, n in subs %}<li><a href="{% url 'beta:productos' %}?categoria={{ sub.id }}">{{ sub.nombre }}</a> ({{ n }})</li>{% endfor %}
+    </ul>
+  </li>
+{% empty %}<li class="gris">Sin categorías</li>
+{% endfor %}
+</ul>
+{% endblock %}
