@@ -33,12 +33,27 @@ export function rutaDeInicio(usuario) {
   return "/pos";
 }
 
-// Accesos rápidos de prueba (solo con `next dev`): vienen de
-// .env.development.local, que no entra en el build de producción.
+// Accesos rápidos para el portafolio: un botón por perfil. Se puede
+// sobreescribir con NEXT_PUBLIC_ACCESOS_DEMO; si no, se usan estos.
+const ACCESOS_PORTAFOLIO = [
+  { rol: "Administrador", email: "dueno@surtidora-yocoima.test", clave: "J-9rVXQdeuH3" },
+  { rol: "Gerente", email: "gerente.norte@surtidora-yocoima.test", clave: "J-9rVXQdeuH3" },
+  { rol: "Cajero", email: "cajero.norte@surtidora-yocoima.test", clave: "J-9rVXQdeuH3" },
+  { rol: "Despacho", email: "despacho@surtidora-yocoima.test", clave: "J-9rVXQdeuH3" },
+  {
+    rol: "Cliente",
+    email: "cliente@surtidora-yocoima.test",
+    clave: "J-9rVXQdeuH3",
+    tienda: "surtidora-yocoima",
+  },
+];
+
 export function accesosDemo() {
   try {
-    return JSON.parse(process.env.NEXT_PUBLIC_ACCESOS_DEMO || "[]");
+    const desdeEnv = JSON.parse(process.env.NEXT_PUBLIC_ACCESOS_DEMO || "[]");
+    if (desdeEnv.length) return desdeEnv;
   } catch {
-    return [];
+    // JSON inválido en la env: se usan los de portafolio.
   }
+  return ACCESOS_PORTAFOLIO;
 }

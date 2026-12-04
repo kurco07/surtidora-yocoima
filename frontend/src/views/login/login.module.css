@@ -258,7 +258,7 @@
   color: var(--ink-soft);
 }
 
-/* --- Accesos rápidos de prueba (solo en desarrollo) --- */
+/* --- Accesos rápidos (portafolio / demo) --- */
 .demo {
   margin-top: 22px;
   border: 1px dashed var(--border);

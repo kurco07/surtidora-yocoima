@@ -113,12 +113,12 @@ export function CampoClave({ valor, onCambio, visible, onAlternar }) {
   );
 }
 
-// Solo en desarrollo: un botón por rol para no escribir el correo y la clave.
+// Botón por perfil para entrar sin escribir correo y contraseña (portafolio).
 export function AccesosDemo({ accesos, onEntrar, deshabilitado }) {
   if (!accesos.length) return null;
   return (
     <div className={estilos.demo}>
-      <p className={estilos.demoTitulo}>Entrar como (solo pruebas)</p>
+      <p className={estilos.demoTitulo}>Entrar como</p>
       <div className={estilos.demoBotones}>
         {accesos.map((acceso) => (
           <button
@@ -127,7 +127,7 @@ export function AccesosDemo({ accesos, onEntrar, deshabilitado }) {
             disabled={deshabilitado}
             onClick={() => onEntrar(acceso)}
             className={estilos.demoBoton}
-            title={acceso.email}
+            title={`${acceso.email} · contraseña ${acceso.clave}`}
           >
             {acceso.rol}
           </button>

@@ -95,12 +95,21 @@ CAPACILLOS = [
 # (nombre, email, rol, sedes ('todas' o lista), acceso al panel, grupo, teléfono)
 PERSONAL = [
     ('Carmen Rodríguez', 'dueno', Rol.ADMINISTRADOR, 'todas', True, None, '0414-5551001'),
+    ('Roberto Salas', 'gerente.norte', Rol.GERENTE, ['norte'], True, None, '0414-5551007'),
     ('Luis Pérez', 'cajero.norte', Rol.CAJERO, ['norte'], True, 'Caja', '0414-5551002'),
     ('María González', 'almacen.norte', Rol.ALMACENISTA, ['norte'], True, 'Almacén', '0424-5551003'),
     ('José Martínez', 'repartidor.norte', Rol.REPARTIDOR, ['norte'], False, None, '0412-5551004'),
     ('Ana Torres', 'despacho', Rol.ENCARGADO_DESPACHO, ['norte', 'sur'], False, None, '0416-5551005'),
     ('Pedro Ramírez', 'cajero.sur', Rol.CAJERO, ['sur'], True, 'Caja', '0414-5551006'),
 ]
+
+# Cliente de la tienda online (tabla Cliente, no Usuario) para el botón del login.
+CLIENTE_DEMO = {
+    'nombre': 'Valentina Rojas',
+    'email': 'cliente@surtidora-yocoima.test',
+    'documento': 'V-25123456',
+    'telefono': '0414-5552001',
+}
 
 PERMISOS_GRUPO = {
     'Caja': [
@@ -163,6 +172,7 @@ class Command(BaseCommand):
 
             self.cargar_empresa(tenant)
             self.cargar_personal(tenant, clave)
+            self.cargar_cliente_demo(clave)
             self.cargar_catalogo()
             self.cargar_granel()
             self.cargar_por_unidad()
@@ -170,9 +180,10 @@ class Command(BaseCommand):
             self.ejemplos_de_precios()
 
         self.stdout.write(self.style.SUCCESS(f'Datos de ejemplo cargados en "{tenant}" ({self.sede}).'))
-        self.stdout.write(f'Contraseña del personal: {clave}')
+        self.stdout.write(f'Contraseña del personal y del cliente: {clave}')
         for nombre, usuario, *_ in PERSONAL:
             self.stdout.write(f'  {usuario}@surtidora-yocoima.test  ({nombre})')
+        self.stdout.write(f"  {CLIENTE_DEMO['email']}  ({CLIENTE_DEMO['nombre']}, tienda)")
 
     # --- Empresa --------------------------------------------------------
 
@@ -238,8 +249,25 @@ class Command(BaseCommand):
             if grupo:
                 persona.groups.add(grupos[grupo])
             self.personal[usuario] = persona
-        self.almacenista = self.personal['almacen.norte']
-        self.cajero = self.personal['cajero.norte']
+            self.almacenista = self.personal['almacen.norte']
+            self.cajero = self.personal['cajero.norte']
+
+    def cargar_cliente_demo(self, clave):
+        """Cliente con cuenta en la tienda online (botón del login del portafolio)."""
+        from clientes.models import Cliente
+
+        email = CLIENTE_DEMO['email']
+        if Cliente.objects.filter(email__iexact=email).exists():
+            return
+        cliente = Cliente(
+            tipo_cliente=self.detal,
+            nombre=CLIENTE_DEMO['nombre'],
+            email=email,
+            documento=CLIENTE_DEMO['documento'],
+            telefono=CLIENTE_DEMO['telefono'],
+        )
+        cliente.set_password(clave)
+        cliente.save()
 
     # --- Catálogo -------------------------------------------------------
 
