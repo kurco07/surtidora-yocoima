@@ -1,0 +1,33 @@
+# Blueprint de Render: API Django + PostgreSQL.
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: surtidora-yocoima-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /beta/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: surtidora-yocoima-api.onrender.com
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://surtidora-yocoima-afyl.vercel.app
+      - key: SECURE_SSL_REDIRECT
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: surtidora-yocoima-db
+          property: connectionString
+
+databases:
+  - name: surtidora-yocoima-db
+    plan: free
+    databaseName: surtidora_yocoima
